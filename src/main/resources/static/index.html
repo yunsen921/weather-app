@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>天气预报查询</title>
+    <!-- 引入CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- 引入Vue和Axios的CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+<div id="app" class="container">
+    <h1>天气预报查询</h1>
+
+    <!-- 输入区域 -->
+    <div class="input-group">
+        <input type="text" v-model="city" placeholder="请输入城市名（如：Beijing）">
+        <button @click="queryWeather">
+            查询
+            <span class="loading" v-if="isLoading"></span>
+        </button>
+    </div>
+
+    <!-- 天气信息展示卡片 -->
+    <div class="weather-card">
+        <!-- 如果有数据，则显示天气详情 -->
+        <div v-if="weatherData">
+            <h2>{{ weatherData.city }} 天气</h2>
+            <img :src="weatherData.iconUrl" class="weather-icon" alt="天气图标">
+            <div class="weather-info">
+                <p>温度：{{ weatherData.temperature }} ℃</p>
+                <p>湿度：{{ weatherData.humidity }} %</p>
+                <p>状况：{{ weatherData.description }}</p>
+            </div>
+        </div>
+        <!-- 如果没有数据，则显示提示信息 -->
+        <div v-else>
+            <p>请输入城市名并点击查询以查看天气信息。</p>
+        </div>
+    </div>
+
+    <!-- 错误提示 -->
+    <div class="error" v-show="showError">{{ errorMsg }}</div>
+</div>
+
+<!-- 引入Vue逻辑 -->
+<script src="js/app.js"></script>
+</body>
+</html>
